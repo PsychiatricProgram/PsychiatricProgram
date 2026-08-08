@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import UTC, datetime
 
 from backend.app.models import Appointment, AppointmentStatus
 from backend.app.services.clinical_templates import get_template, list_templates
@@ -29,7 +29,7 @@ def test_complete_appointment_generates_follow_up_tasks() -> None:
     appointment = Appointment(
         patient_id=1,
         service_line="Medication Management",
-        scheduled_start=datetime.utcnow(),
+        scheduled_start=datetime.now(UTC),
         status=AppointmentStatus.BOOKED,
     )
     tasks = complete_appointment_and_queue_follow_up(db, appointment)

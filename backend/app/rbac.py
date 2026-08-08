@@ -8,6 +8,7 @@ ROLE_PERMISSIONS = {
         "booking:create",
         "intake:update",
         "note:create",
+        "note:transition",
         "task:view",
         "audit:view",
         "user:invite",
@@ -20,6 +21,7 @@ ROLE_PERMISSIONS = {
     },
     Role.PROVIDER: {
         "note:create",
+        "note:transition",
         "task:view",
         "intake:update",
         "appointment:complete",

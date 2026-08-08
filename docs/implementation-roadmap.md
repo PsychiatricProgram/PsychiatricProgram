@@ -22,6 +22,7 @@
 - Added psychiatry-focused clinical template service and retrieval endpoints.
 - Added appointment completion automation to queue post-visit staff/patient tasks.
 - Added role-aware task queue endpoint for operational routing visibility.
+- Added an irreversible clinical-note lifecycle (draft to signed to locked) with author enforcement and audit logging.
 
 ### Files Added/Changed
 

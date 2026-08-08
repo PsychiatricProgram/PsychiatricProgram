@@ -54,3 +54,4 @@ Implement the React/TypeScript multi-portal frontend and wire it to these APIs w
 - `GET /clinical-templates` and `GET /clinical-templates/{template_key}` for psychiatry template retrieval
 - `POST /appointments/{appointment_id}/complete` for post-visit task automation
 - `GET /tasks/queue` for role-aware task queue views
+- `POST /clinical-notes/{note_id}/status` for author-controlled draft → signed → locked transitions

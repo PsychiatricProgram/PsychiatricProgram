@@ -136,6 +136,8 @@ class ClinicalNote(Base):
     template_type: Mapped[str] = mapped_column(String(80), index=True)
     content_json: Mapped[str] = mapped_column(Text)
     status: Mapped[NoteStatus] = mapped_column(SQLEnum(NoteStatus), default=NoteStatus.DRAFT)
+    signed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    locked_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
 
     chart: Mapped[Chart] = relationship(back_populates="notes")

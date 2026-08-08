@@ -28,6 +28,8 @@ from .schemas import (
     BookingResponse,
     ClinicalNoteCreate,
     ClinicalNoteResponse,
+    ClinicalNoteStatusResponse,
+    ClinicalNoteTransition,
     IntakeUpdateRequest,
     StaffInviteCreate,
     StaffInviteResponse,
@@ -41,6 +43,7 @@ from .schemas import (
 )
 from .security import create_access_token, decode_access_token, hash_password, verify_password
 from .services.clinical_templates import get_template, list_templates
+from .services.notes import transition_note
 from .services.workflow import complete_appointment_and_queue_follow_up
 
 app = FastAPI(title=settings.app_name, version=settings.app_version)
@@ -305,6 +308,36 @@ def create_clinical_note(
         template_type=note.template_type,
         status=note.status,
         created_at=note.created_at,
+    )
+
+
+@app.post("/clinical-notes/{note_id}/status", response_model=ClinicalNoteStatusResponse)
+def update_clinical_note_status(
+    note_id: int,
+    payload: ClinicalNoteTransition,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> ClinicalNoteStatusResponse:
+    require_permission(current_user.role, "note:transition")
+    note = db.get(ClinicalNote, note_id)
+    if not note:
+        raise HTTPException(status_code=404, detail="Clinical note not found")
+
+    transition_note(note, payload.status, actor_user_id=current_user.id)
+    write_audit_log(
+        db,
+        current_user.id,
+        f"note.{note.status.value}",
+        "clinical_note",
+        str(note.id),
+        f"status={note.status.value}",
+    )
+    db.commit()
+    return ClinicalNoteStatusResponse(
+        id=note.id,
+        status=note.status,
+        signed_at=note.signed_at,
+        locked_at=note.locked_at,
     )
 
 

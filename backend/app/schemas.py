@@ -72,6 +72,17 @@ class ClinicalNoteResponse(BaseModel):
     created_at: datetime
 
 
+class ClinicalNoteTransition(BaseModel):
+    status: NoteStatus
+
+
+class ClinicalNoteStatusResponse(BaseModel):
+    id: int
+    status: NoteStatus
+    signed_at: datetime | None
+    locked_at: datetime | None
+
+
 class TemplateListItem(BaseModel):
     template_key: str
 
